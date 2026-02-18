@@ -1,0 +1,47 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Facebook, Instagram, Video, Mail, Phone, MapPin } from 'lucide-react';
+import logo from "../Images/logo.png";
+import './Footer.css';
+
+const Footer = () => {
+    return (
+        <footer className="site-footer">
+            <div className="container footer-grid">
+                <div className="footer-col brand">
+                    <div className="footer-logo-container">
+                        <img src={logo} alt="Queensons Foods Logo" className="footer-logo-img" />
+                        <h3 className="footer-logo">Queensons</h3>
+                    </div>
+                    <p className="footer-motto">Deliciously Fresh Seafood.</p>
+                    <div className="social-links">
+                        <a href="https://www.tiktok.com/@queensonsfood" target="_blank" rel="noopener noreferrer"><Video size={20} /></a>
+                        <a href="https://www.instagram.com/queensonsfoods" target="_blank" rel="noopener noreferrer"><Instagram size={20} /></a>
+                        <a href="https://www.facebook.com/share/17roUtjmyC" target="_blank" rel="noopener noreferrer"><Facebook size={20} /></a>
+                    </div>
+                </div>
+
+                <div className="footer-col links">
+                    <h4>Quick Links</h4>
+                    <Link to="/">Home</Link>
+                    <Link to="/about">About Us</Link>
+                    <Link to="/services">Services</Link>
+                    <Link to="/order">Order Now</Link>
+                    <Link to="/contact">Contact</Link>
+                </div>
+
+                <div className="footer-col contact">
+                    <h4>Contact Us</h4>
+                    <p><MapPin size={16} /> Gbawe, Top Base Rd</p>
+                    <p><Phone size={16} /> 024 884 8770</p>
+                    <p><Mail size={16} /> info@queensons.com</p>
+                </div>
+            </div>
+            <div className="footer-bottom">
+                <p>&copy; {new Date().getFullYear()} Queensons Foods. All rights reserved.</p>
+            </div>
+        </footer>
+    );
+};
+
+export default Footer;

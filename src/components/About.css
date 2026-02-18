@@ -1,0 +1,147 @@
+.about-section {
+    padding: 100px 0;
+    background-color: var(--white);
+    color: var(--text-dark);
+}
+
+.about-header {
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.divider {
+    width: 100px;
+    height: 4px;
+    background-color: var(--primary);
+    margin: 20px auto;
+    border-radius: 2px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.about-subtitle {
+    font-size: 1.8rem;
+    color: var(--primary-dark);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.about-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-body);
+    margin-bottom: 20px;
+}
+
+.features-grid {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.feature-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--primary);
+    stroke-width: 2.5;
+}
+
+.about-visual {
+    position: relative;
+}
+
+.image-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-2deg);
+    transition: transform 0.5s ease;
+}
+
+.image-card:hover {
+    transform: rotate(0deg);
+}
+
+.about-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.experience-badge {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    background-color: var(--accent);
+    color: var(--primary-dark);
+    padding: 20px 30px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    width: 120px;
+    height: 120px;
+    border: 4px solid var(--white);
+    transform: rotate(15deg);
+}
+
+.experience-badge .years {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.experience-badge .label {
+    font-size: 0.8rem;
+    text-align: center;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+@media (max-width: 968px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .features-grid {
+        justify-content: center;
+    }
+
+    .about-visual {
+        margin-top: 40px;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
