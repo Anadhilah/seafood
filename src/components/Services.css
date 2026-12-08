@@ -7,9 +7,9 @@
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 3rem;
-    margin-top: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
 }
 
 .service-card {
@@ -50,10 +50,81 @@
 }
 
 .service-card.fried .card-header {
-    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7)),
+    background: linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.78)),
         url('../Images/photo_11_2026-02-17_15-06-33.jpg');
     background-size: cover;
     background-position: center;
+}
+
+.service-card.wholesale .card-header {
+    background: linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.78)),
+        url('../Images/photo_7_2026-02-17_15-06-33.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.menu-highlights-section {
+    margin-top: 5rem;
+}
+
+.menu-highlights-card {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.menu-highlights-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-highlight-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.menu-highlight-item:last-child {
+    border-bottom: none;
+}
+
+.menu-highlight-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.menu-highlight-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--secondary);
+}
+
+.menu-highlight-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.menu-order-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary);
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-full);
+    background: rgba(2, 132, 199, 0.08);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.menu-order-link:hover {
+    background: var(--primary);
+    color: #ffffff;
 }
 
 .card-header h3 {

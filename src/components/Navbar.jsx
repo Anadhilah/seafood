@@ -1,8 +1,16 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import { Menu, X, Anchor } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import logo from "../Images/logo.png";
 import "./Navbar.css";
+
+const navLinks = [
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+    { name: "Services", path: "/services" },
+    { name: "Order", path: "/order" },
+    { name: "Contact", path: "/contact" },
+];
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -13,68 +21,87 @@ const Navbar = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            if (window.scrollY > 20) {
-                setScrolled(true);
-            } else {
-                setScrolled(false);
-            }
+            setScrolled(window.scrollY > 20);
         };
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    // Function to move the marker to the target element
-    const moveMarker = (element) => {
-        if (!element || !navListRef.current) return;
+    const moveMarker = useCallback((element) => {
+        if (!element || !navListRef.current || window.innerWidth <= 820) return;
 
-        // We need to calculate position relative to the nav-list container
         const parentRect = navListRef.current.getBoundingClientRect();
         const elementRect = element.getBoundingClientRect();
 
         setMarkerStyle({
             left: elementRect.left - parentRect.left,
             width: elementRect.width,
-            opacity: 1
+            opacity: 1,
         });
-    };
+    }, []);
 
-    // Reset marker to active link when mouse leaves the nav list
-    const resetMarker = () => {
-        const activeLink = navListRef.current?.querySelector('.active');
+    const resetMarker = useCallback(() => {
+        if (window.innerWidth <= 820) {
+            setMarkerStyle((prev) => ({ ...prev, opacity: 0 }));
+            return;
+        }
+        const activeLink = navListRef.current?.querySelector(".nav-link.active");
         if (activeLink) {
             moveMarker(activeLink);
         } else {
-            setMarkerStyle(prev => ({ ...prev, opacity: 0 }));
+            setMarkerStyle((prev) => ({ ...prev, opacity: 0 }));
         }
-    };
+    }, [moveMarker]);
 
-    // Update marker on route change (initial load and navigation)
     useEffect(() => {
-        // Small timeout to ensure DOM is updated and classes are applied
-        const timer = setTimeout(() => {
-            resetMarker();
-        }, 50);
-        return () => clearTimeout(timer);
-    }, [location.pathname, scrolled]); // Also update on scroll since layout might shift slightly
+        const timer = setTimeout(resetMarker, 50);
+        window.addEventListener("resize", resetMarker);
+        return () => {
+            clearTimeout(timer);
+            window.removeEventListener("resize", resetMarker);
+        };
+    }, [location.pathname, scrolled, resetMarker]);
 
-    const toggleMenu = () => setIsOpen(!isOpen);
+    // Close drawer on route change
+    useEffect(() => {
+        setIsOpen(false);
+    }, [location.pathname]);
 
-    const navLinks = [
-        { name: "Home", path: "/" },
-        { name: "About", path: "/about" },
-        { name: "Services", path: "/services" },
-        { name: "Order", path: "/order" },
-        { name: "Contact", path: "/contact" },
-    ];
+    // Lock body scroll & handle Escape when mobile menu is open
+    useEffect(() => {
+        document.body.style.overflow = isOpen ? "hidden" : "";
+        const handleKeyDown = (e) => {
+            if (e.key === "Escape") setIsOpen(false);
+        };
+        if (isOpen) {
+            window.addEventListener("keydown", handleKeyDown);
+        }
+        return () => {
+            document.body.style.overflow = "";
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [isOpen]);
+
+    const toggleMenu = () => setIsOpen((prev) => !prev);
 
     return (
-        <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
+        <nav className={`navbar ${scrolled ? "scrolled" : ""}`} aria-label="Primary Navigation">
             <div className="container nav-container">
-                <Link to="/" className="nav-logo">
+                <Link to="/" className="nav-logo" aria-label="Queensons Foods Home">
                     <img src={logo} alt="Queensons Foods Logo" className="logo-img" />
+                    <span className="logo-text">Queensons</span>
                 </Link>
 
                 <div className={`nav-menu ${isOpen ? "active" : ""}`}>
+                    <button
+                        type="button"
+                        className="menu-close"
+                        onClick={() => setIsOpen(false)}
+                        aria-label="Close navigation menu"
+                    >
+                        <X size={24} />
+                    </button>
+
                     <div
                         className="nav-list"
                         ref={navListRef}
@@ -85,9 +112,9 @@ const Navbar = () => {
                             style={{
                                 left: `${markerStyle.left}px`,
                                 width: `${markerStyle.width}px`,
-                                opacity: markerStyle.opacity
+                                opacity: markerStyle.opacity,
                             }}
-                        ></div>
+                        />
                         {navLinks.map((link) => (
                             <NavLink
                                 key={link.name}
@@ -100,23 +127,40 @@ const Navbar = () => {
                             </NavLink>
                         ))}
                     </div>
-                    {/* Removed duplicate mobile-cta button */}
-                    <button className="menu-close" onClick={toggleMenu}>
-                        <X size={28} />
-                    </button>
+
+                    <div className="mobile-cta">
+                        <Link
+                            to="/order"
+                            className="btn-primary mobile-cta-btn"
+                            onClick={() => setIsOpen(false)}
+                        >
+                            Order Now
+                        </Link>
+                    </div>
                 </div>
 
                 <div className="desktop-cta">
-                    <Link to="/order" className="btn-primary">Order Now</Link>
+                    <Link to="/order" className="btn-primary nav-cta-btn">
+                        Order Now
+                    </Link>
                 </div>
 
-                <button className="menu-toggle" onClick={toggleMenu}>
-                    <Menu size={28} />
+                <button
+                    type="button"
+                    className="menu-toggle"
+                    onClick={toggleMenu}
+                    aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+                    aria-expanded={isOpen}
+                >
+                    <Menu size={26} />
                 </button>
             </div>
 
-            {/* Overlay for mobile menu */}
-            <div className={`nav-overlay ${isOpen ? "active" : ""}`} onClick={() => setIsOpen(false)}></div>
+            <div
+                className={`nav-overlay ${isOpen ? "active" : ""}`}
+                onClick={() => setIsOpen(false)}
+                aria-hidden="true"
+            />
         </nav>
     );
 };

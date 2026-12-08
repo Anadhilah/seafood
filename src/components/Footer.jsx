@@ -15,9 +15,9 @@ const Footer = () => {
                     </div>
                     <p className="footer-motto">Deliciously Fresh Seafood.</p>
                     <div className="social-links">
-                        <a href="https://www.tiktok.com/@queensonsfood" target="_blank" rel="noopener noreferrer"><Video size={20} /></a>
-                        <a href="https://www.instagram.com/queensonsfoods" target="_blank" rel="noopener noreferrer"><Instagram size={20} /></a>
-                        <a href="https://www.facebook.com/share/17roUtjmyC" target="_blank" rel="noopener noreferrer"><Facebook size={20} /></a>
+                        <a href="https://www.tiktok.com/@queensonsfood" target="_blank" rel="noopener noreferrer" aria-label="Queensons Foods on TikTok"><Video size={20} /></a>
+                        <a href="https://www.instagram.com/queensonsfoods" target="_blank" rel="noopener noreferrer" aria-label="Queensons Foods on Instagram"><Instagram size={20} /></a>
+                        <a href="https://www.facebook.com/share/17roUtjmyC" target="_blank" rel="noopener noreferrer" aria-label="Queensons Foods on Facebook"><Facebook size={20} /></a>
                     </div>
                 </div>
 
@@ -32,9 +32,9 @@ const Footer = () => {
 
                 <div className="footer-col contact">
                     <h4>Contact Us</h4>
-                    <p><MapPin size={16} /> Gbawe, Top Base Rd</p>
-                    <p><Phone size={16} /> 024 884 8770</p>
-                    <p><Mail size={16} /> info@queensons.com</p>
+                    <p><MapPin size={16} /> Top Base Rd, Gbawe, Ghana</p>
+                    <p><Phone size={16} /> 024 884 8770 / 024 899 0319</p>
+                    <p><Mail size={16} /> fiifiqueenson@gmail.com</p>
                 </div>
             </div>
             <div className="footer-bottom">

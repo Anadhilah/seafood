@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, X, Phone, ShoppingBag } from 'lucide-react';
+import { Check, ShoppingBag } from 'lucide-react';
 import '../components/Booking.css';
 
 const Order = () => {
+    const today = new Date().toISOString().split('T')[0];
+
     const [formData, setFormData] = useState({
         name: '',
         phone: '',
         location: '',
-        seafood: 'Fish',
+        seafood: 'Grouper Fish',
         quantity: '',
-        type: 'Fresh',
+        type: 'Fresh (Raw)',
         notes: '',
         date: ''
     });
@@ -23,21 +25,22 @@ const Order = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        // WhatsApp Logic
-        const message = `*Order from Website*%0A
----------------------%0A
-*Name:* ${formData.name}%0A
-*Phone:* ${formData.phone}%0A
-*Location:* ${formData.location}%0A
-*Seafood:* ${formData.seafood}%0A
-*Quantity:* ${formData.quantity}%0A
-*Type:* ${formData.type}%0A
-*Date:* ${formData.date}%0A
----------------------%0A
-*Notes:* ${formData.notes || 'None'}`;
+        const rawMessage = [
+            '*Order from Website*',
+            '---------------------',
+            `*Name:* ${formData.name}`,
+            `*Phone:* ${formData.phone}`,
+            `*Location:* ${formData.location}`,
+            `*Seafood:* ${formData.seafood}`,
+            `*Quantity:* ${formData.quantity}`,
+            `*Type:* ${formData.type}`,
+            `*Date:* ${formData.date}`,
+            '---------------------',
+            `*Notes:* ${formData.notes || 'None'}`
+        ].join('\n');
 
-        const url = `https://wa.me/233248848770?text=${message}`;
-        window.open(url, '_blank');
+        const url = `https://wa.me/233248848770?text=${encodeURIComponent(rawMessage)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
 
         setConfirmed(true);
     };
@@ -47,26 +50,26 @@ const Order = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className="booking-section section-padding"
-            style={{ paddingTop: '140px' }} // Account for navbar
+            transition={{ duration: 0.4 }}
+            className="booking-section page-container"
         >
-            <div className="booking-container">
+            <div className="container booking-container">
                 <div className="booking-card">
                     {confirmed ? (
                         <motion.div
-                            initial={{ scale: 0.9, opacity: 0 }}
+                            initial={{ scale: 0.95, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             className="success-state"
                         >
                             <div className="success-icon-wrapper">
                                 <Check size={40} />
                             </div>
-                            <h3 style={{ fontSize: '1.75rem', marginBottom: '0.5rem', color: '#16a34a' }}>Order Sent!</h3>
+                            <h1 style={{ fontSize: '1.75rem', marginBottom: '0.5rem', color: '#16a34a' }}>Order Sent!</h1>
                             <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>
                                 Thank you for choosing Queensons Foods. We will confirm your details on WhatsApp shortly.
                             </p>
                             <button
+                                type="button"
                                 className="btn-primary"
                                 onClick={() => setConfirmed(false)}
                                 style={{ width: '100%', padding: '1rem' }}
@@ -77,14 +80,15 @@ const Order = () => {
                     ) : (
                         <>
                             <div className="booking-header">
-                                <h2>Place Your Order</h2>
+                                <h1>Place Your Order</h1>
                                 <p>Fill out the form below and we'll process your order instantly via WhatsApp.</p>
                             </div>
 
                             <form onSubmit={handleSubmit} className="booking-form">
                                 <div className="form-group">
-                                    <label>Full Name</label>
+                                    <label htmlFor="order-name">Full Name</label>
                                     <input
+                                        id="order-name"
                                         type="text"
                                         name="name"
                                         required
@@ -96,8 +100,9 @@ const Order = () => {
                                 </div>
 
                                 <div className="form-group">
-                                    <label>Phone Number</label>
+                                    <label htmlFor="order-phone">Phone Number</label>
                                     <input
+                                        id="order-phone"
                                         type="tel"
                                         name="phone"
                                         required
@@ -109,8 +114,9 @@ const Order = () => {
                                 </div>
 
                                 <div className="form-group">
-                                    <label>Delivery Location</label>
+                                    <label htmlFor="order-location">Delivery Location</label>
                                     <input
+                                        id="order-location"
                                         type="text"
                                         name="location"
                                         required
@@ -123,8 +129,9 @@ const Order = () => {
 
                                 <div className="form-row">
                                     <div className="form-group">
-                                        <label>Seafood Selection</label>
+                                        <label htmlFor="order-seafood">Seafood Selection</label>
                                         <select
+                                            id="order-seafood"
                                             name="seafood"
                                             value={formData.seafood}
                                             onChange={handleChange}
@@ -140,8 +147,9 @@ const Order = () => {
                                         </select>
                                     </div>
                                     <div className="form-group">
-                                        <label>Quantity</label>
+                                        <label htmlFor="order-quantity">Quantity</label>
                                         <input
+                                            id="order-quantity"
                                             type="text"
                                             name="quantity"
                                             required
@@ -155,8 +163,9 @@ const Order = () => {
 
                                 <div className="form-row">
                                     <div className="form-group">
-                                        <label>Preparation</label>
+                                        <label htmlFor="order-type">Preparation</label>
                                         <select
+                                            id="order-type"
                                             name="type"
                                             value={formData.type}
                                             onChange={handleChange}
@@ -167,10 +176,12 @@ const Order = () => {
                                         </select>
                                     </div>
                                     <div className="form-group">
-                                        <label>Preferred Date</label>
+                                        <label htmlFor="order-date">Preferred Date</label>
                                         <input
+                                            id="order-date"
                                             type="date"
                                             name="date"
+                                            min={today}
                                             required
                                             value={formData.date}
                                             onChange={handleChange}
@@ -180,8 +191,9 @@ const Order = () => {
                                 </div>
 
                                 <div className="form-group">
-                                    <label>Special Instructions</label>
+                                    <label htmlFor="order-notes">Special Instructions</label>
                                     <textarea
+                                        id="order-notes"
                                         name="notes"
                                         value={formData.notes}
                                         onChange={handleChange}

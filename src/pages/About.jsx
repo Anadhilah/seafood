@@ -9,9 +9,8 @@ const About = () => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.5 }}
-            className="page-container section-padding"
+            className="page-container"
             style={{
-                paddingTop: '160px', /* Account for larger navbar */
                 minHeight: '80vh',
                 display: 'flex',
                 alignItems: 'center',
@@ -22,13 +21,13 @@ const About = () => {
             <div className="container">
                 <div className="glass-card about-card-custom">
                     {/* Decorative Background Icon */}
-                    <div style={{ position: 'absolute', top: '-40px', right: '-40px', opacity: 0.03, transform: 'rotate(15deg)' }}>
+                    <div style={{ position: 'absolute', top: '-40px', right: '-40px', opacity: 0.03, transform: 'rotate(15deg)' }} aria-hidden="true">
                         <Anchor size={300} />
                     </div>
 
                     <div className="about-content-width" style={{ position: 'relative', zIndex: 1 }}>
                         <div style={{ marginBottom: '3rem' }}>
-                            <h2 className="section-title">Our Story</h2>
+                            <h1 className="section-title">Our Story</h1>
                             <div style={{ width: '80px', height: '4px', background: 'var(--primary)', margin: '0 auto', borderRadius: '2px' }}></div>
                         </div>
 

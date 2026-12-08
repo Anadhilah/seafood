@@ -1,5 +1,4 @@
-/* Google Fonts - Using Inter for a very modern, app-like feel */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+/* Google Fonts (Inter) loaded via index.html */
 
 :root {
   /* Modern Deep Ocean Palette - Solid & Clean */
@@ -22,10 +21,18 @@
 
   --text-main: #1e293b;
   /* Slate 800 - High legibility dark grey */
+  --text-dark: #0f172a;
+  /* Slate 900 - Alias for headings/strong contrast */
+  --text-body: #475569;
+  /* Slate 600 - Body copy */
   --text-muted: #64748b;
   /* Slate 500 - Soft grey */
   --text-light: #94a3b8;
   /* Slate 400 */
+
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --nav-height: 80px;
+  --nav-height-mobile: 72px;
 
   /* Shadows - Soft & Modern */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -82,9 +89,17 @@ a {
 button {
   cursor: pointer;
   border: none;
-  outline: none;
   font-family: inherit;
   background: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 img {
@@ -105,6 +120,15 @@ img {
 .section-padding {
   padding: 5rem 0;
   /* consistent robust padding */
+}
+
+.page-container {
+  padding-top: calc(var(--nav-height) + 2.5rem);
+  padding-bottom: 5rem;
+}
+
+.text-center {
+  text-align: center;
 }
 
 /* Component: Buttons */
@@ -227,13 +251,13 @@ img {
 /* Modern Grid Utilities */
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 2rem;
 }
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 2rem;
   align-items: center;
 }
@@ -261,34 +285,47 @@ img {
 
 /* Responsive Adjustments */
 @media (max-width: 768px) {
+  .container {
+    width: 100%;
+    padding: 0 1.25rem;
+  }
+
   .section-title {
     font-size: 1.875rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
   }
 
   .section-padding {
     padding: 3.5rem 0;
   }
+
+  .page-container {
+    padding-top: calc(var(--nav-height-mobile) + 2rem);
+    padding-bottom: 3.5rem;
+  }
 }
 
-/* Scroll Animation Utilities */
+/* Scroll Animation Utilities - Cross-browser safe */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(40px) scale(0.8);
+    transform: translateY(16px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-.scroll-animate {
-  animation: fadeUp linear both;
-  /* both ensures it stays in final state */
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
-  /* Adjusted for better visibility */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-animate {
+    animation: fadeUp 0.5s ease-out both;
+  }
 }
 
 /* About Page Specific Styles */
