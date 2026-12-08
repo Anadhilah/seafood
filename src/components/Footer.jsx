@@ -32,9 +32,19 @@ const Footer = () => {
 
                 <div className="footer-col contact">
                     <h4>Contact Us</h4>
-                    <p><MapPin size={16} /> Top Base Rd, Gbawe, Ghana</p>
-                    <p><Phone size={16} /> 024 884 8770 / 024 899 0319</p>
-                    <p><Mail size={16} /> fiifiqueenson@gmail.com</p>
+                    <p><MapPin size={16} aria-hidden="true" /> Top Base Rd, Gbawe, Ghana</p>
+                    <p>
+                        <Phone size={16} aria-hidden="true" />
+                        <span className="footer-contact-links">
+                            <a href="tel:+233248848770">024 884 8770</a>
+                            <span aria-hidden="true">/</span>
+                            <a href="tel:+233248990319">024 899 0319</a>
+                        </span>
+                    </p>
+                    <p>
+                        <Mail size={16} aria-hidden="true" />
+                        <a href="mailto:fiifiqueenson@gmail.com">fiifiqueenson@gmail.com</a>
+                    </p>
                 </div>
             </div>
             <div className="footer-bottom">

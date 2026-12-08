@@ -5,12 +5,12 @@ import { Fish, ChefHat, ShoppingBag, ArrowRight } from 'lucide-react';
 import '../components/Services.css';
 
 const menuHighlights = [
-    { name: 'Grouper Fish', note: 'Whole or filleted, fresh daily' },
-    { name: 'Red Snapper', note: 'Wild-caught, firm & flavorful' },
-    { name: 'Cassava Fish', note: 'Ideal for grilling & stews' },
-    { name: 'Prawns', note: 'Cleaned & deveined on request' },
-    { name: 'Octopus', note: 'Fresh or tenderized for frying' },
-    { name: 'Fried Squid', note: 'Crispy golden Saturday special' },
+    { name: 'Grouper Fish', note: 'Whole or filleted, fresh daily', item: 'Grouper Fish', prep: 'Fresh (Raw)' },
+    { name: 'Red Snapper', note: 'Wild-caught, firm & flavorful', item: 'Red Snapper', prep: 'Fresh (Raw)' },
+    { name: 'Cassava Fish', note: 'Ideal for grilling & stews', item: 'Cassava Fish', prep: 'Fresh (Raw)' },
+    { name: 'Prawns', note: 'Cleaned & deveined on request', item: 'Prawns', prep: 'Fresh (Raw)' },
+    { name: 'Octopus', note: 'Fresh or tenderized for frying', item: 'Octopus', prep: 'Fresh (Raw)' },
+    { name: 'Fried Squid', note: 'Crispy golden Saturday special', item: 'Squid', prep: 'Fried (Ready to Eat)' },
 ];
 
 const Services = () => {
@@ -106,7 +106,10 @@ const Services = () => {
                                         <span className="menu-highlight-name">{item.name}</span>
                                         <span className="menu-highlight-note">{item.note}</span>
                                     </div>
-                                    <Link to="/order" className="menu-order-link">
+                                    <Link
+                                        to={`/order?item=${encodeURIComponent(item.item)}&prep=${encodeURIComponent(item.prep)}`}
+                                        className="menu-order-link"
+                                    >
                                         Order <ArrowRight size={16} />
                                     </Link>
                                 </li>

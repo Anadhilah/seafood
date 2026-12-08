@@ -1,22 +1,40 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Check, ShoppingBag } from 'lucide-react';
 import '../components/Booking.css';
 
+const validSeafoods = ['Grouper Fish', 'Red Snapper', 'Cassava Fish', 'Prawns', 'Octopus', 'Squid', 'Other'];
+const validPreps = ['Fresh (Raw)', 'Fried (Ready to Eat)'];
+
 const Order = () => {
     const today = new Date().toISOString().split('T')[0];
+    const [searchParams] = useSearchParams();
+
+    const initialItem = searchParams.get('item');
+    const initialPrep = searchParams.get('prep');
 
     const [formData, setFormData] = useState({
         name: '',
         phone: '',
         location: '',
-        seafood: 'Grouper Fish',
+        seafood: validSeafoods.includes(initialItem) ? initialItem : 'Grouper Fish',
         quantity: '',
-        type: 'Fresh (Raw)',
+        type: validPreps.includes(initialPrep) ? initialPrep : 'Fresh (Raw)',
         notes: '',
         date: ''
     });
     const [confirmed, setConfirmed] = useState(false);
+
+    useEffect(() => {
+        if (initialItem && validSeafoods.includes(initialItem)) {
+            setFormData((prev) => ({
+                ...prev,
+                seafood: initialItem,
+                type: validPreps.includes(initialPrep) ? initialPrep : prev.type,
+            }));
+        }
+    }, [initialItem, initialPrep]);
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });

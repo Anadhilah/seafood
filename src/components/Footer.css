@@ -51,12 +51,30 @@
 
 /* Links & Contact */
 .footer-col a {
-    display: block;
-    margin-bottom: 0.75rem;
+    display: inline-block;
+    padding: 0.4rem 0;
+    margin-bottom: 0.25rem;
     color: #cbd5e1;
     /* Slate 300 */
     transition: var(--transition);
     text-decoration: none;
+}
+
+.footer-col.links a {
+    display: block;
+}
+
+.footer-contact-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.footer-contact-links a,
+.footer-col.contact p a {
+    margin-bottom: 0;
+    padding: 0.25rem 0;
 }
 
 .footer-col a:hover {

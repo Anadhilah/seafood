@@ -349,6 +349,23 @@ img {
   }
 }
 
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  background: var(--secondary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 /* About Page Specific Styles */
 .about-card-custom {
   max-width: 900px;
@@ -373,7 +390,7 @@ img {
 }
 
 .about-quote-container {
-  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   padding: 3rem;
   border-radius: var(--radius-lg);
   text-align: center;
@@ -393,8 +410,8 @@ img {
 /* Responsive specific overrides */
 @media (max-width: 768px) {
   .about-card-custom {
-    padding: 2.5rem 1.5rem;
-    width: 95%;
+    padding: 2rem 1.25rem;
+    width: 100%;
   }
 
   .about-text {

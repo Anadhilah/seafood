@@ -1,8 +1,16 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import './FloatingWhatsApp.css';
 
 const FloatingWhatsApp = () => {
+    const { pathname } = useLocation();
+
+    // Hide on /order so it doesn't compete with the primary WhatsApp order form button
+    if (pathname === '/order') {
+        return null;
+    }
+
     return (
         <a
             href="https://wa.me/233248848770?text=Hi%2C%20I%20would%20like%20to%20inquire%20about%20Queensons%20Foods"
