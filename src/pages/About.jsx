@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Anchor, ShieldCheck, Award, HeartHandshake, ArrowRight } from 'lucide-react';
 import aboutImg from '../Images/about.jpg';
+import './About.css';
 
 const values = [
     { icon: Award, label: 'Ocean-Fresh Quality' },
@@ -16,9 +17,8 @@ const About = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="page-container"
-            style={{ background: 'var(--bg-body)' }}
+            transition={{ duration: 0.2 }}
+            className="page-container about-page"
         >
             <div className="container">
                 <div className="section-header-center">
@@ -29,43 +29,30 @@ const About = () => {
                     </p>
                 </div>
 
-                <div className="glass-card about-card-custom" style={{ textAlign: 'left', maxWidth: '1040px', padding: 'clamp(1.75rem, 4vw, 3.5rem)' }}>
-                    <div style={{ position: 'absolute', top: '-40px', right: '-40px', opacity: 0.03, transform: 'rotate(15deg)' }} aria-hidden="true">
+                <div className="glass-card about-card-custom about-card-layout">
+                    <div className="about-bg-anchor" aria-hidden="true">
                         <Anchor size={300} />
                     </div>
 
-                    <div className="grid-2" style={{ gap: '3rem', position: 'relative', zIndex: 1 }}>
-                        <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', boxShadow: 'var(--shadow-md)', aspectRatio: '4 / 3' }}>
-                            <img src={aboutImg} alt="Fresh seafood at Queensons Foods" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <div className="grid-2 about-grid">
+                        <div className="about-image-frame">
+                            <img src={aboutImg} alt="Fresh seafood at Queensons Foods" />
                         </div>
 
                         <div>
-                            <p className="about-text" style={{ fontSize: '1.1rem', marginBottom: '1.25rem' }}>
-                                <strong style={{ color: 'var(--primary-dark)' }}>Queensons Foods</strong> has been proudly serving customers since 2020. With years of experience in the fish market industry, we are committed to delivering fresh, hygienic, and high-quality seafood directly from the sea to your table.
+                            <p className="about-lead">
+                                <strong>Queensons Foods</strong> has been proudly serving customers since 2020. With years of experience in the fish market industry, we are committed to delivering fresh, hygienic, and high-quality seafood directly from the sea to your table.
                             </p>
 
-                            <p className="about-text" style={{ fontSize: '1.05rem', color: 'var(--text-body)', marginBottom: '1.75rem' }}>
+                            <p className="about-body">
                                 Our preservation process ensures freshness and safety, while our Saturday frying services are carefully prepared to meet customer satisfaction. We believe in quality, affordability, and excellent customer service.
                             </p>
 
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '2rem' }}>
+                            <div className="about-values-list">
                                 {values.map((val) => {
                                     const Icon = val.icon;
                                     return (
-                                        <span
-                                            key={val.label}
-                                            style={{
-                                                display: 'inline-flex',
-                                                alignItems: 'center',
-                                                gap: '0.45rem',
-                                                padding: '0.5rem 0.95rem',
-                                                borderRadius: 'var(--radius-full)',
-                                                background: 'var(--bg-tint)',
-                                                color: 'var(--primary-dark)',
-                                                fontWeight: 600,
-                                                fontSize: '0.88rem',
-                                            }}
-                                        >
+                                        <span key={val.label} className="about-value-pill">
                                             <Icon size={16} aria-hidden="true" />
                                             {val.label}
                                         </span>
@@ -79,7 +66,7 @@ const About = () => {
                         </div>
                     </div>
 
-                    <div className="about-quote-container" style={{ marginTop: '3rem', padding: '2.25rem' }}>
+                    <div className="about-quote-container about-quote-spacing">
                         <p className="about-quote-text">
                             &ldquo;Deliciously Fresh Seafood.&rdquo;
                         </p>

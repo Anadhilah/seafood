@@ -46,7 +46,16 @@
 .footer-motto {
     font-style: italic;
     color: var(--primary-light);
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.footer-payment {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 1.25rem;
 }
 
 /* Links & Contact */

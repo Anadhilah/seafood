@@ -1,9 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
 import Gallery from '../components/Gallery';
 import { motion } from 'framer-motion';
-import { Fish, ShieldCheck, UtensilsCrossed, CheckCircle2, ArrowRight, PhoneCall } from 'lucide-react';
+import {
+    Fish,
+    ShieldCheck,
+    UtensilsCrossed,
+    CheckCircle2,
+    ArrowRight,
+    PhoneCall,
+    Star,
+    ChevronDown,
+} from 'lucide-react';
+import { products } from '../data/products';
 import featuredImg from '../Images/about.jpg';
 import friedImg from '../Images/photo_11_2026-02-17_15-06-33.jpg';
 import './Home.css';
@@ -29,13 +39,74 @@ const features = [
     },
 ];
 
+const steps = [
+    {
+        num: '01',
+        title: 'Pick Fresh or Fried',
+        desc: 'Browse our daily catch or Saturday fried platters and choose your quantities.',
+    },
+    {
+        num: '02',
+        title: 'Cleaned & Packed Cold',
+        desc: 'We scale, cut, and hygienically pack your order—or fry it fresh to order.',
+    },
+    {
+        num: '03',
+        title: 'Delivered or Pickup',
+        desc: 'Fast delivery across Accra or convenient pickup at Top Base Rd, Gbawe.',
+    },
+];
+
+const reviews = [
+    {
+        name: 'Abena M.',
+        location: 'Dansoman, Accra',
+        text: 'Ordered 4kg of Red Snapper and Prawns—everything arrived super fresh, neatly cleaned, and right on time.',
+        item: 'Red Snapper & Prawns',
+    },
+    {
+        name: 'Kwame O.',
+        location: 'Gbawe, Accra',
+        text: 'Their Saturday fried squid and octopus platter is unbeatable. Always crispy, well-seasoned, and generous.',
+        item: 'Saturday Fry Platter',
+    },
+    {
+        name: 'Efua T.',
+        location: 'East Legon, Accra',
+        text: 'Consistent wholesale supply for our weekend events. Pricing is fair and their WhatsApp response is instant.',
+        item: 'Wholesale Grouper',
+    },
+];
+
+const faqs = [
+    {
+        q: 'Do you clean, scale, and cut the fish before delivery?',
+        a: 'Yes! Just mention your preferred cut (whole, scaled & gutted, or steaks/fillets) in the Special Instructions box when ordering.',
+    },
+    {
+        q: 'When is your Frying Service available?',
+        a: 'Our frying service (Squid, Octopus, Fish & Party Platters) runs every Saturday from 8am to 8pm. Pre-orders are welcome during the week.',
+    },
+    {
+        q: 'What payment methods do you accept?',
+        a: 'We accept MTN Mobile Money (MoMo), Telecel Cash, and Cash on Delivery or Pickup.',
+    },
+    {
+        q: 'Do you offer wholesale pricing for restaurants and events?',
+        a: 'Yes, we supply bulk quantities for restaurants, caterers, and events at competitive wholesale rates. Message us on WhatsApp for bulk quotes.',
+    },
+];
+
 const Home = () => {
+    const [openFaq, setOpenFaq] = useState(0);
+    const popularProducts = products.slice(0, 3);
+
     return (
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.2 }}
         >
             <Hero />
 
@@ -54,9 +125,8 @@ const Home = () => {
                         {features.map((item) => {
                             const Icon = item.icon;
                             return (
-                                <motion.div
+                                <div
                                     key={item.title}
-                                    whileHover={{ y: -6 }}
                                     className={`glass-card feature-card feature-card--${item.accent}`}
                                 >
                                     <div className="feature-icon-wrap">
@@ -64,9 +134,55 @@ const Home = () => {
                                     </div>
                                     <h3>{item.title}</h3>
                                     <p>{item.description}</p>
-                                </motion.div>
+                                </div>
                             );
                         })}
+                    </div>
+                </div>
+            </section>
+
+            {/* Popular Catch Preview with Prices */}
+            <section className="section-padding home-popular-section">
+                <div className="container">
+                    <div className="section-header-center">
+                        <span className="section-eyebrow">Fresh Today</span>
+                        <h2 className="section-title">Popular Catches &amp; Prices</h2>
+                        <p className="section-subtitle" style={{ marginBottom: 0 }}>
+                            Transparent pricing for retail &amp; Saturday specials. Wholesale bulk discounts available.
+                        </p>
+                    </div>
+
+                    <div className="grid-3">
+                        {popularProducts.map((product) => (
+                            <div key={product.id} className="glass-card interactive-card product-preview-card">
+                                <div className="product-preview-img-wrap">
+                                    <img src={product.image} alt={product.name} loading="lazy" />
+                                    <span className="product-preview-badge">{product.badge}</span>
+                                </div>
+                                <div className="product-preview-body">
+                                    <div className="product-preview-top">
+                                        <h3>{product.name}</h3>
+                                        <span className="product-price-tag">
+                                            GHS {product.price}
+                                            <small>/{product.unit}</small>
+                                        </span>
+                                    </div>
+                                    <p>{product.description}</p>
+                                    <Link
+                                        to={`/order?item=${encodeURIComponent(product.name)}&prep=${encodeURIComponent(product.defaultPrep)}`}
+                                        className="btn-primary product-order-btn"
+                                    >
+                                        Order {product.name} <ArrowRight size={16} style={{ marginLeft: '0.4rem' }} />
+                                    </Link>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
+                        <Link to="/services" className="btn-secondary">
+                            View Full Menu &amp; Pricing
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -104,7 +220,7 @@ const Home = () => {
                             </li>
                             <li>
                                 <CheckCircle2 size={19} className="showcase-check" aria-hidden="true" />
-                                <span>Fast WhatsApp ordering with prompt local delivery</span>
+                                <span>Fast WhatsApp ordering with MTN MoMo &amp; Cash on Delivery</span>
                             </li>
                         </ul>
                         <div className="showcase-actions">
@@ -119,7 +235,84 @@ const Home = () => {
                 </div>
             </section>
 
+            {/* How It Works */}
+            <section className="section-padding home-steps-section">
+                <div className="container">
+                    <div className="section-header-center">
+                        <span className="section-eyebrow">Simple Ordering</span>
+                        <h2 className="section-title">How It Works</h2>
+                    </div>
+
+                    <div className="grid-3">
+                        {steps.map((step) => (
+                            <div key={step.num} className="glass-card step-card">
+                                <span className="step-num">{step.num}</span>
+                                <h3>{step.title}</h3>
+                                <p>{step.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             <Gallery />
+
+            {/* Customer Reviews */}
+            <section className="section-padding home-reviews-section">
+                <div className="container">
+                    <div className="section-header-center">
+                        <span className="section-eyebrow">Trusted Across Accra</span>
+                        <h2 className="section-title">What Our Customers Say</h2>
+                    </div>
+
+                    <div className="grid-3">
+                        {reviews.map((review) => (
+                            <div key={review.name} className="glass-card review-card">
+                                <div className="review-stars" aria-label="5 out of 5 stars">
+                                    {Array.from({ length: 5 }).map((_, i) => (
+                                        <Star key={i} size={16} fill="#d97706" color="#d97706" aria-hidden="true" />
+                                    ))}
+                                </div>
+                                <p className="review-text">&ldquo;{review.text}&rdquo;</p>
+                                <div className="review-footer">
+                                    <strong>{review.name}</strong>
+                                    <span>{review.location} • {review.item}</span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* FAQ Accordion */}
+            <section className="section-padding home-faq-section">
+                <div className="container" style={{ maxWidth: '780px' }}>
+                    <div className="section-header-center">
+                        <span className="section-eyebrow">Questions</span>
+                        <h2 className="section-title">Frequently Asked Questions</h2>
+                    </div>
+
+                    <div className="faq-list">
+                        {faqs.map((faq, idx) => {
+                            const isOpen = openFaq === idx;
+                            return (
+                                <div key={faq.q} className={`glass-card faq-item ${isOpen ? 'open' : ''}`}>
+                                    <button
+                                        type="button"
+                                        className="faq-question"
+                                        aria-expanded={isOpen}
+                                        onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                                    >
+                                        <span>{faq.q}</span>
+                                        <ChevronDown size={20} className="faq-chevron" aria-hidden="true" />
+                                    </button>
+                                    {isOpen && <div className="faq-answer">{faq.a}</div>}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
 
             {/* Bottom Conversion CTA */}
             <section className="home-cta-section">

@@ -89,7 +89,7 @@ const Navbar = () => {
             <div className="container nav-container">
                 <Link to="/" className="nav-logo" aria-label="Queensons Foods Home">
                     <img src={logo} alt="Queensons Foods Logo" className="logo-img" />
-                    <span className="logo-text">Queensons</span>
+                    <span className="logo-text">Queensons Foods</span>
                 </Link>
 
                 <div className={`nav-menu ${isOpen ? "active" : ""}`}>

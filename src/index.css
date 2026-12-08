@@ -9,13 +9,15 @@
   --primary-light: #38bdf8;
   /* Sky 400 - Bright Blue */
 
-  --secondary: #0f172a;
-  /* Slate 900 - Dark Navy/Black for contrast */
-  --accent: #f59e0b;
-  /* Amber 500 - Warm Gold/Orange for CTAs */
+  --secondary: #0b1f3a;
+  /* Deep Maritime Navy */
+  --accent: #d97706;
+  /* Warm Golden Amber */
+  --coral: #d95d39;
+  /* Appetite-triggering Coral */
 
-  --bg-body: #f8fafc;
-  /* Slate 50 - Very clean light grey/white */
+  --bg-body: #faf8f5;
+  /* Warm Coastal Ivory */
   --bg-surface: #ffffff;
   /* Pure White */
   --bg-tint: #f0f9ff;
@@ -196,8 +198,9 @@ img {
 }
 
 .section-title {
-  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-  font-weight: 800;
+  font-family: 'Fraunces', 'Plus Jakarta Sans', Georgia, serif;
+  font-size: clamp(1.95rem, 3.4vw, 2.65rem);
+  font-weight: 700;
   text-align: center;
   margin-bottom: 0.85rem;
   color: var(--secondary);
@@ -220,14 +223,12 @@ img {
   background: var(--bg-surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  /* Subtle border instead of glass border */
+  border: 1px solid rgba(11, 31, 58, 0.07);
   transition: var(--transition);
   overflow: hidden;
-  /* For images */
 }
 
-.glass-card:hover {
+.interactive-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
   border-color: var(--primary-light);
@@ -281,27 +282,6 @@ img {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 2rem;
   align-items: center;
-}
-
-/* Home Page Image Styling */
-.home-image-container {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  height: 400px;
-  box-shadow: var(--shadow-md);
-  transition: var(--transition);
-}
-
-.home-image-container:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-}
-
-.home-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 /* Responsive Adjustments */

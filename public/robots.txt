@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://queensonsfoods.vercel.app/sitemap.xml

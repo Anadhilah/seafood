@@ -1,0 +1,79 @@
+.about-page {
+    background: var(--bg-body);
+}
+
+.about-card-layout {
+    text-align: left;
+    max-width: 1040px;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.about-bg-anchor {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    opacity: 0.03;
+    transform: rotate(15deg);
+    pointer-events: none;
+}
+
+.about-grid {
+    gap: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.about-image-frame {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    aspect-ratio: 4 / 3;
+}
+
+.about-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-lead {
+    font-size: 1.12rem;
+    line-height: 1.75;
+    color: var(--text-main);
+    margin-bottom: 1.25rem;
+}
+
+.about-lead strong {
+    color: var(--primary-dark);
+}
+
+.about-body {
+    font-size: 1.04rem;
+    line-height: 1.75;
+    color: var(--text-body);
+    margin-bottom: 1.75rem;
+}
+
+.about-values-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.about-value-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-full);
+    background: var(--bg-tint);
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.about-quote-spacing {
+    margin-top: 3rem;
+    padding: 2.25rem;
+}

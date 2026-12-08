@@ -1,35 +1,30 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Fish, ChefHat, ShoppingBag, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { products } from '../data/products';
 import '../components/Services.css';
-
-const menuHighlights = [
-    { name: 'Grouper Fish', note: 'Whole or filleted, fresh daily', item: 'Grouper Fish', prep: 'Fresh (Raw)' },
-    { name: 'Red Snapper', note: 'Wild-caught, firm & flavorful', item: 'Red Snapper', prep: 'Fresh (Raw)' },
-    { name: 'Cassava Fish', note: 'Ideal for grilling & stews', item: 'Cassava Fish', prep: 'Fresh (Raw)' },
-    { name: 'Prawns', note: 'Cleaned & deveined on request', item: 'Prawns', prep: 'Fresh (Raw)' },
-    { name: 'Octopus', note: 'Fresh or tenderized for frying', item: 'Octopus', prep: 'Fresh (Raw)' },
-    { name: 'Fried Squid', note: 'Crispy golden Saturday special', item: 'Squid', prep: 'Fried (Ready to Eat)' },
-];
 
 const Services = () => {
     return (
         <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.2 }}
             className="page-container services-section"
         >
             <div className="container">
-                <h1 className="section-title">Our Services</h1>
-                <p className="section-subtitle">
-                    From ocean-fresh wholesale supply to crisp Saturday frying, we deliver quality at every step.
-                </p>
+                <div className="section-header-center">
+                    <span className="section-eyebrow">What We Offer</span>
+                    <h1 className="section-title">Our Services</h1>
+                    <p className="section-subtitle" style={{ marginBottom: 0 }}>
+                        From ocean-fresh wholesale supply to crisp Saturday frying, we deliver quality at every step.
+                    </p>
+                </div>
 
                 <div className="services-grid">
-                    <div className="service-card fresh">
+                    <div className="service-card interactive-card fresh">
                         <div className="card-header">
                             <span className="card-tag">Daily Supply</span>
                             <h3>Fresh Seafood</h3>
@@ -45,12 +40,12 @@ const Services = () => {
                                 <li>Fresh Prawns</li>
                             </ul>
                             <div className="service-note">
-                                <p><strong>Wholesale & Retail:</strong> Custom quantities available daily.</p>
+                                <p><strong>Wholesale &amp; Retail:</strong> Custom quantities available daily (8am – 6pm).</p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="service-card fried">
+                    <div className="service-card interactive-card fried">
                         <div className="card-header">
                             <span className="card-tag">Saturdays</span>
                             <h3>Frying Services</h3>
@@ -66,12 +61,12 @@ const Services = () => {
                                 <li>Party Platters</li>
                             </ul>
                             <div className="service-note">
-                                <p><strong>Pre-order recommended:</strong> Reserve your batch for Saturday pickup or delivery.</p>
+                                <p><strong>Saturdays 8am – 8pm:</strong> Pre-order recommended for pickup or delivery.</p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="service-card wholesale">
+                    <div className="service-card interactive-card wholesale">
                         <div className="card-header">
                             <span className="card-tag">Quality First</span>
                             <h3>Hygienic Preservation</h3>
@@ -81,40 +76,52 @@ const Services = () => {
                                 Every catch is cleaned, temperature-controlled, and packaged under strict hygiene standards so it arrives fresh and safe.
                             </p>
                             <ul className="service-list">
-                                <li>Cleaned & Scaled</li>
+                                <li>Cleaned &amp; Scaled</li>
                                 <li>Cold-Chain Kept</li>
                                 <li>Custom Cuts</li>
                                 <li>Fast Delivery</li>
                             </ul>
                             <div className="service-note">
-                                <p><strong>Gbawe & Beyond:</strong> Reliable delivery across Accra.</p>
+                                <p><strong>Gbawe &amp; Beyond:</strong> Reliable delivery across Accra.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div className="menu-highlights-section">
-                    <h2 className="section-title">Menu Highlights</h2>
-                    <p className="section-subtitle">
-                        Popular selections ready to order fresh or fried.
-                    </p>
-                    <div className="glass-card menu-highlights-card">
-                        <ul className="menu-highlights-list">
-                            {menuHighlights.map((item) => (
-                                <li key={item.name} className="menu-highlight-item">
-                                    <div className="menu-highlight-info">
-                                        <span className="menu-highlight-name">{item.name}</span>
-                                        <span className="menu-highlight-note">{item.note}</span>
+                    <div className="section-header-center">
+                        <span className="section-eyebrow">Shoppable Menu</span>
+                        <h2 className="section-title">Menu &amp; Retail Pricing</h2>
+                        <p className="section-subtitle" style={{ marginBottom: 0 }}>
+                            Select any item to pre-fill your WhatsApp order. Wholesale discounts apply on bulk orders.
+                        </p>
+                    </div>
+
+                    <div className="menu-products-grid">
+                        {products.map((product) => (
+                            <div key={product.id} className="glass-card interactive-card menu-product-card">
+                                <div className="menu-product-img-wrap">
+                                    <img src={product.image} alt={product.name} loading="lazy" />
+                                    <span className="menu-product-badge">{product.badge}</span>
+                                </div>
+                                <div className="menu-product-body">
+                                    <div className="menu-product-header">
+                                        <h3>{product.name}</h3>
+                                        <span className="menu-product-price">
+                                            GHS {product.price}
+                                            <small>/{product.unit}</small>
+                                        </span>
                                     </div>
+                                    <p>{product.description}</p>
                                     <Link
-                                        to={`/order?item=${encodeURIComponent(item.item)}&prep=${encodeURIComponent(item.prep)}`}
-                                        className="menu-order-link"
+                                        to={`/order?item=${encodeURIComponent(product.name)}&prep=${encodeURIComponent(product.defaultPrep)}`}
+                                        className="btn-primary menu-product-btn"
                                     >
-                                        Order <ArrowRight size={16} />
+                                        Order {product.name} <ArrowRight size={16} style={{ marginLeft: '0.4rem' }} />
                                     </Link>
-                                </li>
-                            ))}
-                        </ul>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>

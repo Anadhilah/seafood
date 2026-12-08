@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Instagram, Facebook, Video } from 'lucide-react';
+import { MapPin, Phone, Mail, Instagram, Facebook, Video, Clock, Navigation } from 'lucide-react';
 import './Contact.css';
 
 const Contact = () => {
@@ -9,7 +9,7 @@ const Contact = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.2 }}
             className="page-container"
         >
             <div className="container">
@@ -32,6 +32,17 @@ const Contact = () => {
                             <div>
                                 <h3>Visit Us</h3>
                                 <p>Top Base Rd, Gbawe, Ghana</p>
+                            </div>
+                        </div>
+
+                        <div className="contact-item">
+                            <div className="contact-icon-badge">
+                                <Clock size={22} aria-hidden="true" />
+                            </div>
+                            <div>
+                                <h3>Opening Hours</h3>
+                                <p>Mon – Fri: 8:00 AM – 6:00 PM</p>
+                                <p>Saturday: 8:00 AM – 8:00 PM (Frying Available)</p>
                             </div>
                         </div>
 
@@ -96,11 +107,20 @@ const Contact = () => {
                             src="https://maps.google.com/maps?q=Top+Base+Rd,+Gbawe,+Ghana&t=&z=15&ie=UTF8&iwloc=&output=embed"
                             width="100%"
                             height="100%"
-                            style={{ border: 0, borderRadius: 'var(--radius-md)' }}
+                            style={{ border: 0, borderRadius: 'var(--radius-md)', minHeight: '360px' }}
                             allowFullScreen=""
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
                         ></iframe>
+                        <a
+                            href="https://maps.google.com/?q=Top+Base+Rd,+Gbawe,+Ghana"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary contact-directions-btn"
+                        >
+                            <Navigation size={17} style={{ marginRight: '0.5rem' }} />
+                            Get Directions in Google Maps
+                        </a>
                     </div>
                 </div>
             </div>
