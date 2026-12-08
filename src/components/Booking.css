@@ -16,7 +16,8 @@
     border-radius: var(--radius-lg);
     padding: 3rem;
     box-shadow: var(--shadow-lg);
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--glass-border);
+    border-top: 4px solid var(--primary);
 }
 
 .booking-header {

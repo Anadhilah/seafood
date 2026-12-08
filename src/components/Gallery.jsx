@@ -103,10 +103,16 @@ const VideoCard = ({ src, alt }) => {
 };
 
 const Gallery = () => {
+    const [filter, setFilter] = useState('all');
     const [showAll, setShowAll] = useState(false);
     const [lightboxIndex, setLightboxIndex] = useState(null);
 
-    const visibleItems = showAll ? items : items.slice(0, INITIAL_VISIBLE);
+    const filteredItems =
+        filter === 'all'
+            ? items
+            : items.filter((item) => item.type === filter);
+
+    const visibleItems = showAll ? filteredItems : filteredItems.slice(0, INITIAL_VISIBLE);
     const imageItems = items.filter((item) => item.type === 'image');
 
     const openLightbox = (src) => {
@@ -144,10 +150,35 @@ const Gallery = () => {
     return (
         <section className="gallery-section section-padding" style={{ background: 'var(--bg-body)' }}>
             <div className="container">
-                <h2 className="section-title text-center">Our Gallery</h2>
-                <p className="section-subtitle text-center">
-                    A glimpse into our freshness and quality.
-                </p>
+                <div className="section-header-center">
+                    <span className="section-eyebrow">Visual Showcase</span>
+                    <h2 className="section-title text-center">Our Gallery</h2>
+                    <p className="section-subtitle text-center" style={{ marginBottom: 0 }}>
+                        A glimpse into our daily fresh catches, hygienic prep, and crispy Saturday fries.
+                    </p>
+                </div>
+
+                <div className="gallery-filters" role="tablist" aria-label="Filter gallery items">
+                    {[
+                        { id: 'all', label: `All (${items.length})` },
+                        { id: 'image', label: `Photos (${imageItems.length})` },
+                        { id: 'video', label: `Videos (${items.length - imageItems.length})` },
+                    ].map((tab) => (
+                        <button
+                            key={tab.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={filter === tab.id}
+                            className={`gallery-filter-btn ${filter === tab.id ? 'active' : ''}`}
+                            onClick={() => {
+                                setFilter(tab.id);
+                                setShowAll(false);
+                            }}
+                        >
+                            {tab.label}
+                        </button>
+                    ))}
+                </div>
 
                 <div className="gallery-grid">
                     {visibleItems.map((item, index) => (
@@ -178,14 +209,14 @@ const Gallery = () => {
                     ))}
                 </div>
 
-                {items.length > INITIAL_VISIBLE && (
+                {filteredItems.length > INITIAL_VISIBLE && (
                     <div className="gallery-actions">
                         <button
                             type="button"
                             className="btn-secondary"
                             onClick={() => setShowAll((prev) => !prev)}
                         >
-                            {showAll ? 'Show Less' : `View All (${items.length} Photos & Videos)`}
+                            {showAll ? 'Show Less' : `View All (${filteredItems.length})`}
                         </button>
                     </div>
                 )}
