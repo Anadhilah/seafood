@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sparkles, Truck, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Sparkles, Truck, ShieldCheck, ArrowRight, Flame } from 'lucide-react';
 import './Hero.css';
 
 const Hero = () => {
@@ -66,7 +66,7 @@ const Hero = () => {
                     </div>
                     <div className="trust-divider" aria-hidden="true" />
                     <div className="trust-item">
-                        <Sparkles size={18} className="trust-icon" aria-hidden="true" />
+                        <Flame size={18} className="trust-icon" aria-hidden="true" />
                         <span>Saturday Frying Available</span>
                     </div>
                 </motion.div>
