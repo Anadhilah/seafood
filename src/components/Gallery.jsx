@@ -160,9 +160,9 @@ const Gallery = () => {
 
                 <div className="gallery-filters" role="tablist" aria-label="Filter gallery items">
                     {[
-                        { id: 'all', label: `All (${items.length})` },
-                        { id: 'image', label: `Photos (${imageItems.length})` },
-                        { id: 'video', label: `Videos (${items.length - imageItems.length})` },
+                        { id: 'all', label: 'All' },
+                        { id: 'image', label: 'Photos' },
+                        { id: 'video', label: 'Videos' },
                     ].map((tab) => (
                         <button
                             key={tab.id}
@@ -216,7 +216,7 @@ const Gallery = () => {
                             className="btn-secondary"
                             onClick={() => setShowAll((prev) => !prev)}
                         >
-                            {showAll ? 'Show Less' : `View All (${filteredItems.length})`}
+                            {showAll ? 'Show Less' : 'View All'}
                         </button>
                     </div>
                 )}
