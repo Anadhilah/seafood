@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sparkles, Truck, ShieldCheck, ArrowRight, Flame } from 'lucide-react';
+import { Waves, Truck, ShieldCheck, ArrowRight, Flame } from 'lucide-react';
 import './Hero.css';
 
 const Hero = () => {
@@ -15,7 +15,7 @@ const Hero = () => {
                         transition={{ duration: 0.5 }}
                         className="hero-subtitle"
                     >
-                        <Sparkles size={14} aria-hidden="true" />
+                        <Waves size={14} aria-hidden="true" />
                         Deliciously Fresh Seafood • Since 2020
                     </motion.span>
                     <motion.h1
