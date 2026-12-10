@@ -65,7 +65,7 @@
 }
 
 .hero-title {
-    font-family: 'Fraunces', 'Plus Jakarta Sans', Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(3.25rem, 7vw, 6.25rem);
     font-weight: 700;
     margin-bottom: 0;

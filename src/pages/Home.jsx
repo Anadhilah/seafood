@@ -150,9 +150,9 @@ const Home = () => {
                 <div className="container">
                     <div className="section-header-center">
                         <span className="section-eyebrow">Fresh Today</span>
-                        <h2 className="section-title">Popular Catches &amp; Prices</h2>
+                        <h2 className="section-title">Popular Catches</h2>
                         <p className="section-subtitle" style={{ marginBottom: 0 }}>
-                            Transparent pricing for retail &amp; Saturday specials. Wholesale bulk discounts available.
+                            Explore our fresh favorites for retail and wholesale. Message us for current pricing and bulk discounts.
                         </p>
                     </div>
 
@@ -173,10 +173,6 @@ const Home = () => {
                                 <div className="product-preview-body">
                                     <div className="product-preview-top">
                                         <h3>{product.name}</h3>
-                                        <span className="product-price-tag">
-                                            GHS {product.price}
-                                            <small>/{product.unit}</small>
-                                        </span>
                                     </div>
                                     <p>{product.description}</p>
                                     <Link
