@@ -91,9 +91,9 @@ const Services = () => {
                 <div className="menu-highlights-section">
                     <div className="section-header-center">
                         <span className="section-eyebrow">Shoppable Menu</span>
-                        <h2 className="section-title">Menu &amp; Retail Pricing</h2>
+                        <h2 className="section-title">Our Menu</h2>
                         <p className="section-subtitle" style={{ marginBottom: 0 }}>
-                            Select any item to pre-fill your WhatsApp order. Wholesale discounts apply on bulk orders.
+                            Select any item to pre-fill your WhatsApp order. Message us for current pricing and bulk discounts.
                         </p>
                     </div>
 
@@ -107,12 +107,6 @@ const Services = () => {
                                 <div className="menu-product-body">
                                     <div className="menu-product-header">
                                         <h3>{product.name}</h3>
-                                        {product.unit !== 'kg' && (
-                                            <span className="menu-product-price">
-                                                GHS {product.price}
-                                                <small>/{product.unit}</small>
-                                            </span>
-                                        )}
                                     </div>
                                     <p>{product.description}</p>
                                     <Link
