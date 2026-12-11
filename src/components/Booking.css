@@ -5,6 +5,7 @@
 }
 
 .booking-container {
+    width: 100%;
     max-width: 740px;
     margin: 0 auto;
     position: relative;
@@ -137,9 +138,16 @@ textarea.form-input {
 
 .cart-item-controls {
     display: grid;
-    grid-template-columns: auto 100px 1fr;
+    grid-template-columns: minmax(0, auto) 100px minmax(0, 1fr);
     gap: 0.75rem;
     align-items: end;
+}
+
+.cart-item-top > .form-group,
+.cart-item-controls > .form-group,
+.cart-item-controls .form-input,
+.form-row > * {
+    min-width: 0;
 }
 
 .qty-stepper {
@@ -281,10 +289,45 @@ textarea.form-input {
     }
 
     .cart-item-controls {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .cart-item-controls > .form-group:last-child {
         grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 420px) {
+    .booking-card {
+        padding: 1rem;
+    }
+
+    .cart-section {
+        padding: 0.875rem;
+    }
+
+    .cart-item-row {
+        padding: 0.75rem;
+    }
+
+    .cart-item-controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cart-item-controls > .form-group:last-child {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 360px) {
+    .cart-item-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .remove-item-btn {
+        grid-row: 2;
+        justify-self: end;
     }
 }

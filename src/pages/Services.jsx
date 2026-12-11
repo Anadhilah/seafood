@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ImageOff } from 'lucide-react';
 import { products } from '../data/products';
 import '../components/Services.css';
 
@@ -101,7 +101,18 @@ const Services = () => {
                         {products.map((product) => (
                             <div key={product.id} className="glass-card interactive-card menu-product-card">
                                 <div className="menu-product-img-wrap">
-                                    <img src={product.image} alt={product.name} loading="lazy" />
+                                    {product.image ? (
+                                        <img src={product.image} alt={product.name} loading="lazy" />
+                                    ) : (
+                                        <div
+                                            className="menu-product-image-placeholder"
+                                            role="img"
+                                            aria-label={`${product.name} photo coming soon`}
+                                        >
+                                            <ImageOff size={28} aria-hidden="true" />
+                                            <span>Photo coming soon</span>
+                                        </div>
+                                    )}
                                     <span className="menu-product-badge">{product.badge}</span>
                                 </div>
                                 <div className="menu-product-body">
